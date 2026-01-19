@@ -1,5 +1,5 @@
 import pandas as pd
-import numpy as np
+import matplotlib.pyplot as plt
 #loading the dataset
 df = pd.read_csv('employee_data_raw.csv')
 print(df.info())
@@ -29,3 +29,36 @@ df['Age'] = df['Age'].astype(int)
 print(df.info())
 #final cleaned data
 df.to_csv('employee_data_cleaned.csv', index=False)
+#visualizing Age distribution
+plt.hist(df['Age'], bins=10, color='blue', alpha=0.7)
+plt.title('Age Distribution')
+plt.xlabel('Age')
+plt.ylabel('Frequency')
+plt.show()
+
+plt.scatter(df['Experience'], df['Salary'], alpha=0.7)
+plt.xlabel("Experience")
+plt.ylabel("Salary")
+plt.title("Salary vs Experience")
+plt.show()
+
+# #experience Vs rating
+plt.scatter(df['Experience'], df['PerformanceRating'], alpha=0.7, color='green')
+plt.xlabel("Experience")
+plt.ylabel("Performance Rating")
+plt.title("Performance Rating vs Experience")
+plt.show()
+
+#visualizing Salary distribution
+plt.hist(df['Salary'], bins=10, color='orange', alpha=0.7)
+plt.title('Salary Distribution')
+plt.xlabel('Salary')
+plt.ylabel('Frequency')
+plt.show()
+
+#visualizing Experience distribution
+plt.hist(df['Experience'], bins=10, color='purple', alpha=0.7)
+plt.title('Experience Distribution')
+plt.xlabel('Experience')
+plt.ylabel('Frequency')
+plt.show()
